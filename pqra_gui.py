@@ -230,19 +230,17 @@ class PQRAApplication:
             height=1
         ).pack(fill="x", padx=18, pady=8)
 
-        icon_path = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "assets" / "pqra.png"
-        self.nav_icon = tk.PhotoImage(file=str(icon_path))
-
         menu = [
-            ("?", "Dashboard"),
-            ("?", "Security Scanner"),
-            ("?", "Cryptographic Findings"),
-            ("?", "Risk Analysis"),
-            ("?", "Security Reports"),
-            ("?", "Migration Advisor"),
-            ("?", "Settings"),
-            ("?", "About PQRA"),
+            ("▦", "Dashboard"),
+            ("⌕", "Security Scanner"),
+            ("◈", "Cryptographic Findings"),
+            ("⚑", "Risk Analysis"),
+            ("▤", "Security Reports"),
+            ("⇄", "Migration Advisor"),
+            ("⚙", "Settings"),
+            ("ⓘ", "About PQRA"),
         ]
+
         for icon, name in menu:
             self.nav_button(icon, name)
 
@@ -264,7 +262,7 @@ class PQRAApplication:
 
         tk.Label(
             bottom,
-            text="READY",
+            text="● READY",
             bg=SIDEBAR,
             fg=GREEN,
             font=("Segoe UI", 10, "bold")
@@ -281,7 +279,7 @@ class PQRAApplication:
     def nav_button(self, icon, name):
         button = tk.Button(
             self.sidebar,
-            text=f"{icon}    {name}",
+            text=f"  {icon}     {name}",
             anchor="w",
             bg=SIDEBAR,
             fg=MUTED,

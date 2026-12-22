@@ -1,5 +1,5 @@
-﻿#define MyAppName "PQRA"
-#define MyAppVersion "1.0.0"
+#define MyAppName "PQRA"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "PQRA Project"
 
 [Setup]
@@ -12,7 +12,7 @@ DefaultDirName={autopf}\PQRA
 DefaultGroupName=PQRA
 UninstallDisplayIcon={app}\PQRA.exe
 OutputDir=installer
-OutputBaseFilename=PQRA_Setup_v1.0.0
+OutputBaseFilename=PQRA_Setup_v1.0.1
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
