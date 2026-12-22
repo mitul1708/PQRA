@@ -38,7 +38,7 @@ Install Python 3.13 or compatible version.
 
 Clone the repository:
 
-    git clone YOUR_GITHUB_REPOSITORY_URL
+    git clone https://github.com/mitul1708/PQRA.git
     cd PQRA
 
 Create and activate a virtual environment:
@@ -90,3 +90,4 @@ PQRA v1.0.0 — Windows release.
 ---
 
 Built to support post-quantum cryptographic readiness.
+
