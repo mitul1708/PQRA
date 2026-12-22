@@ -1,0 +1,56 @@
+﻿venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.spec
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python environment and cache
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Build files
+build/
+dist/
+*.spec
+
+# Previous development backups
+*_backup*.py
+*_before_*.py
+*before_shared_content.py
+pqra_gui_before_*.py
+
+# Temporary development scripts and logs
+apply_*.py
+fix_*.py
+optimize_*.py
+upgrade_*.py
+arrange_dashboard.py
+create_language_tests.py
+inspect_icons.py
+move_migration_panel.py
+patch_shared_content.py
+update_pqra_icons.py
+pqra_fast_optimizer.py
+pqra_process_test.py
+output.txt
+pqra_source_bundle.txt
+scan_performance_code.txt
+icon_inventory.txt
+
+# Local scan reports and release files
+reports/
+release/
+installer/
+100
+25

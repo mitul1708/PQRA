@@ -1,0 +1,5 @@
+Our application uses RSA for encryption.
+We also use ECC and ECDSA.
+AES-256 is used for data protection.
+SHA-256 is used for hashing.
+We are planning to migrate to ML-KEM and ML-DSA.
