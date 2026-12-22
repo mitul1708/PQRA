@@ -1,6 +1,7 @@
 
 from datetime import datetime
 from pathlib import Path
+from src.utils.app_paths import get_reports_dir
 from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
@@ -37,8 +38,12 @@ def make_table(rows, widths, font_size=7):
     return table
 
 
-def generate_pdf_report(report):
-    output_path = Path("reports") / "PQRA_Security_Report.pdf"
+def generate_pdf_report(report, output_path=None):
+    output_path = (
+        Path(output_path)
+        if output_path is not None
+        else get_reports_dir() / "PQRA_Security_Report.pdf"
+    )
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     doc = SimpleDocTemplate(

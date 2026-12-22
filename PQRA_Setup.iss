@@ -1,5 +1,5 @@
 #define MyAppName "PQRA"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "PQRA Project"
 
 [Setup]
@@ -12,7 +12,7 @@ DefaultDirName={autopf}\PQRA
 DefaultGroupName=PQRA
 UninstallDisplayIcon={app}\PQRA.exe
 OutputDir=installer
-OutputBaseFilename=PQRA_Setup_v1.0.1
+OutputBaseFilename=PQRA_Setup_v1.0.2
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -31,4 +31,3 @@ Name: "{autodesktop}\PQRA"; Filename: "{app}\PQRA.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\PQRA.exe"; Description: "Launch PQRA"; Flags: postinstall nowait skipifsilent
-

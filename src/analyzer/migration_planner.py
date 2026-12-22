@@ -1,8 +1,6 @@
 ﻿import json
 import re
-from pathlib import Path
-
-STATUS_FILE = Path("reports/migration_plan_status.json")
+from src.utils.app_paths import get_reports_dir
 
 RULES = {
     "RSA": ("Public-key encryption / signatures", "ML-KEM for key establishment; ML-DSA for signatures"),
@@ -28,18 +26,20 @@ def classify(item):
     return None
 
 def load_statuses():
+    status_file = get_reports_dir() / "migration_plan_status.json"
     try:
-        return json.loads(STATUS_FILE.read_text(encoding="utf-8"))
+        return json.loads(status_file.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
 
 def save_status(plan_id, status):
     if status not in ("Not Started", "In Progress", "Completed"):
         raise ValueError("Invalid migration status")
+    status_file = get_reports_dir() / "migration_plan_status.json"
     statuses = load_statuses()
     statuses[plan_id] = status
-    STATUS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    STATUS_FILE.write_text(json.dumps(statuses, indent=4), encoding="utf-8")
+    status_file.parent.mkdir(parents=True, exist_ok=True)
+    status_file.write_text(json.dumps(statuses, indent=4), encoding="utf-8")
 
 def generate_migration_plan(findings):
     counts = {}
@@ -72,5 +72,5 @@ def generate_migration_plan(findings):
         "total_plans": len(plans),
         "completed": completed,
         "progress_percent": progress,
-        "status_file": str(STATUS_FILE),
+        "status_file": str(get_reports_dir() / "migration_plan_status.json"),
     }

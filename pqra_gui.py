@@ -3,6 +3,7 @@ import tkinter as tk
 from src.analyzer.migration_planner import generate_migration_plan, save_status
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
+from src.utils.app_paths import get_reports_dir
 import threading
 import queue
 import os
@@ -2077,10 +2078,11 @@ class PQRAApplication:
             )
             return
 
+        report_dir = get_reports_dir()
         path = (
-            Path("reports/pqra_report.json")
+            report_dir / "pqra_report.json"
             if kind == "json"
-            else Path("reports/PQRA_Security_Report.pdf")
+            else report_dir / "PQRA_Security_Report.pdf"
         )
 
         if path.exists():

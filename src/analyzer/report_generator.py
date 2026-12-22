@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from src.analyzer.migration_advisor import generate_migration_advice
 from src.analyzer.migration_planner import generate_migration_plan
 from src.analyzer.migration_roadmap import generate_migration_roadmap
+from src.utils.app_paths import get_reports_dir
 
 
 def generate_report(scan_results):
@@ -99,8 +100,12 @@ def generate_report(scan_results):
     }
 
 
-def save_json_report(report, output_path="reports/pqra_report.json"):
-    path = Path(output_path)
+def save_json_report(report, output_path=None):
+    path = (
+        Path(output_path)
+        if output_path is not None
+        else get_reports_dir() / "pqra_report.json"
+    )
     path.parent.mkdir(parents=True, exist_ok=True)
 
     with path.open("w", encoding="utf-8") as file:
